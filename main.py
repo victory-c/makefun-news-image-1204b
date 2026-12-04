@@ -5,6 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
+sys.dont_write_bytecode = True
 
 from illustrations import hormuz_map, pictogram
 from raster import Canvas
@@ -25,17 +26,17 @@ WASH = (231, 223, 204)
 # Each entry has a location, illustration, headline, and supporting lines.
 STORIES = (
     ("INDONESIA", "papua", ("Thousands flee", "Papua unrest"),
-     ("Police put the death toll at 64.", "Over 11,000 people were displaced.")),
-    ("EUROPE", "fleet", ("Europe targets", "shadow tankers"),
-     ("Paris allies pledged more sanctions", "and seizures of Russian oil ships.")),
+     ("Police say 64 people died and", "over 11,000 were displaced.")),
+    ("EUROPE", "fleet", ("Russia’s shadow", "fleet faces curbs"),
+     ("Allies in Paris pledged more", "sanctions and interceptions.")),
     ("RUSSIA", "sarov", ("Sarov blast", "kills five"),
-     ("The fire hit a nuclear research site.", "Officials say no radiation escaped.")),
+     ("Fire hit a nuclear research site.", "Officials report no radiation leak.")),
     ("UNITED STATES", "jobs", ("US sheds 6,000", "jobs in November"),
-     ("Friday’s payroll report also put", "unemployment at 4.0 percent.")),
-    ("DR CONGO", "congo", ("Fighting outlasts", "Congo peace deal"),
-     ("A year after the deal, at least 6,000", "fled to Burundi this week, says AP.")),
-    ("VENEZUELA", "return", ("González returns", "from exile"),
-     ("The 2024 opposition candidate", "thanked crowds who welcomed him.")),
+     ("The new payroll report puts", "unemployment at 4.0 percent.")),
+    ("DR CONGO", "congo", ("Congo fighting", "defies peace deal"),
+     ("A year on, at least 6,000 fled", "to Burundi this week, AP reports.")),
+    ("SOUTH AMERICA", "trade", ("Brazil breaks with", "Mercosur rule"),
+     ("Brazil will pursue its own deals,","Lula told the Montevideo summit.")),
 )
 
 
@@ -57,7 +58,7 @@ def render():
     c.rect(32, 27, 98, 5, COPPER)
     text("World in View", 33, 91, 59, face=serif)
     date = "FRIDAY  /  4 DECEMBER 2026"
-    label(date, 992 - bold.width(date, 22, 1.2), 85, 22, TEAL, 1.2)
+    label(date, 992 - bold.width(date, 23, 1.2), 85, 23, TEAL, 1.2)
 
     c.rect(32, 111, 960, 360, TEAL)
     hormuz_map(c, label)
@@ -71,8 +72,8 @@ def render():
         text(line, 58, baseline, 20, PALE, max_width=408)
     c.rect(58, 384, 389, 1, (78, 108, 103))
     text("150+", 57, 436, 42, GOLD, serif)
-    text("confirmed vessel incidents in", 185, 411, 16, CREAM)
-    text("the region by 2 Dec · IMO tally", 185, 435, 16, CREAM)
+    text("commercial vessel incidents", 185, 411, 16, CREAM)
+    text("in the Gulf region by 2 Dec · IMO", 185, 435, 16, CREAM)
 
     columns = (32, 359, 686)
     for index, (place, symbol, headline, deck) in enumerate(STORIES):
@@ -85,7 +86,7 @@ def render():
         for i, line in enumerate(headline):
             text(line, x - 1, y + 76 + i * 33, 29, INK, serif, max_width=307)
         for i, line in enumerate(deck):
-            text(line, x, y + 141 + i * 23, 16, SOFT, max_width=306)
+            text(line, x, y + 142 + i * 24, 17.5, SOFT, max_width=306)
 
     c.rect(32, 891, 960, 83, WASH)
     c.rect(32, 891, 5, 83, COPPER)
@@ -93,8 +94,8 @@ def render():
     label("PHILIPPINES", 98, 919, 14)
     text("Sara Duterte testifies at impeachment trial", 97, 954, 26, INK, serif, max_width=650)
     c.rect(761, 908, 1, 49, RULE)
-    text("Vice president denies", 778, 927, 16, SOFT)
-    text("unexplained wealth.", 778, 950, 16, SOFT, max_width=205)
+    text("VP denies charge of", 778, 927, 17, SOFT)
+    text("unexplained wealth.", 778, 950, 17, SOFT, max_width=205)
 
     c.rect(32, 991, 960, 3, INK)
     return c.png()

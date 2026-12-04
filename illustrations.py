@@ -59,10 +59,10 @@ def hormuz_map(canvas, label):
     canvas.disc(*point(50.55, 26.03), 3, MAP_LAND)
 
     label("IRAN", 723, 193, 21, MAP_TYPE, 3)
-    label("PERSIAN GULF", 503, 277, 15, MAP_TYPE, 1.2)
+    label("PERSIAN GULF", 521, 281, 16, MAP_TYPE, 0.9)
     label("ARABIAN", 510, 407, 17, MAP_TYPE, 1.7)
     label("PENINSULA", 510, 430, 17, MAP_TYPE, 1.7)
-    label("GULF OF OMAN", 804, 386, 14.5, MAP_TYPE, 1)
+    label("GULF OF OMAN", 804, 386, 16, MAP_TYPE, 0.9)
     mx, my = point(56.52, 26.49)
     canvas.line([(mx, my), (831, 276), (850, 276)], 1.5, SAND)
     canvas.disc(mx, my, 12, SAND)
@@ -100,10 +100,11 @@ def pictogram(canvas, name, x, y, ink, wash):
         line((-12, 8), (-12, 3), (-8, 0), (2, 0), (6, -4), (12, -4))
         line((7, -9), (12, -4), (7, 1))
         line((-13, -5), (-11, -8), (-8, -5), (-5, -8), (-2, -5))
-    elif name == "return":
-        line((-12, 7), (12, 7))
-        line((10, -6), (-4, -6), (-10, -1), (10, -1))
-        line((-6, -10), (-10, -6), (-6, -2))
+    elif name == "trade":
+        line((-12, -5), (12, -5), (7, -10))
+        line((12, 5), (-12, 5), (-7, 10))
+        line((12, -5), (7, 0))
+        line((-12, 5), (-7, 0))
     elif name == "trial":
         line((-12, 5), (12, 5), (9, 11), (-9, 11), (-12, 5))
         line((1, 5), (1, -1), (7, -8), (11, -8))
